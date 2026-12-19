@@ -5,21 +5,21 @@ class Bonsai < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/strozynskiw/bonsai/releases/download/v0.2.8/bonsai-v0.2.8-aarch64-apple-darwin.tar.gz"
-      sha256 "df2701f0d802e5f3fea07849e6f136850f3255f0a696e1fb1d651ec798cd134b"
+      url "https://github.com/strozynskiw/bonsai/releases/download/v0.8.1/bonsai-v0.8.1-aarch64-apple-darwin.tar.gz"
+      sha256 "96f9d9748be213ca4d5f540fa30aab8208d08c65deae6340cacd4be60349bf5c"
     else
-      url "https://github.com/strozynskiw/bonsai/releases/download/v0.2.8/bonsai-v0.2.8-x86_64-apple-darwin.tar.gz"
-      sha256 "d01ef2c1c16972540b24c5f7f50d6cc37742e7e87185b9a8ca5ca91ba8e81d94"
+      url "https://github.com/strozynskiw/bonsai/releases/download/v0.8.1/bonsai-v0.8.1-x86_64-apple-darwin.tar.gz"
+      sha256 "4ae1bf2f33bf4259377fe104df2fc4395c0af1d97abca79e2818de9b3b121308"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/strozynskiw/bonsai/releases/download/v0.2.8/bonsai-v0.2.8-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "813629272f85380c635b762ab93c913a69e1755e831c22d9450becc3dd2471ac"
+      url "https://github.com/strozynskiw/bonsai/releases/download/v0.8.1/bonsai-v0.8.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "e2edcd56f5f3af40e9ed56952e3fbe26fee616d026f9f67bcd99ecb1bf8b2e6f"
     else
-      url "https://github.com/strozynskiw/bonsai/releases/download/v0.2.8/bonsai-v0.2.8-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "43d9f06ec9fab29e0f3a9e5ee368cf61b2502cf4aa973626ba216607671a221c"
+      url "https://github.com/strozynskiw/bonsai/releases/download/v0.8.1/bonsai-v0.8.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "5fed2073c5def20e517bfaa6789fc7466e4fa6a3907ca1f8d862a48bf8e63f8f"
     end
   end
 
