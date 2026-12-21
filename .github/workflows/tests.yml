@@ -17,18 +17,24 @@ jobs:
       matrix:
         os:
           - macos-15-intel
-          - macos-14
+          - macos-15
           - ubuntu-24.04
+          - ubuntu-24.04-arm
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Check out tap
-        uses: actions/checkout@v5
-      - name: Set up Homebrew
+      # The action checks out GITHUB_SHA as the tap. Re-registering it with
+      # --custom-remote changes its origin and invalidates Homebrew's trust.
+      - name: Set up Homebrew and check out the tap
         uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c
-      - name: Register tap
-        run: brew tap --custom-remote strozynskiw/bonsai "$GITHUB_WORKSPACE"
+        with:
+          stable: true
+      - name: Verify the revision and trust only the Bonsai formula
+        run: |
+          test "$(git -C "$(brew --repository strozynskiw/bonsai)" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew untrust --tap strozynskiw/bonsai
+          brew trust --formula strozynskiw/bonsai/bonsai
       - name: Audit formula
-        run: brew audit --strict strozynskiw/bonsai/bonsai
+        run: brew audit --strict --formula strozynskiw/bonsai/bonsai
       - name: Install formula
         run: brew install strozynskiw/bonsai/bonsai
       - name: Test formula

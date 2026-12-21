@@ -27,22 +27,16 @@ Without Homebrew, use Bonsai's verified binary installer:
 curl -fsSL https://raw.githubusercontent.com/strozynskiw/bonsai/master/install.sh | sh
 ```
 
-To build from source instead, install a recent stable Rust toolchain and run:
-
-```sh
-cargo install --git https://github.com/strozynskiw/bonsai.git --tag v0.2.5 --locked
-```
-
-Release archives can also be downloaded directly from the [GitHub releases page](https://github.com/strozynskiw/bonsai/releases). Choose the archive for your OS and CPU and verify it against the matching `.sha256` sidecar or the signed `release-manifest.json` before extracting it.
+To build from source, follow the [installation guide](https://github.com/strozynskiw/bonsai/blob/master/docs/getting-started.md).
+You can also download the [release archives](https://github.com/strozynskiw/bonsai/releases).
 
 ## Maintaining the formula
 
-For each Bonsai release:
+After a CLI release, the [tap updater](https://github.com/strozynskiw/bonsai/actions/workflows/update-homebrew-tap.yml)
+verifies the signed manifest and opens a pull request with the four archive
+URLs and checksums. Homebrew infers the version from the URLs.
 
-1. Update `version` in `Formula/bonsai.rb`.
-2. Copy all four archive SHA-256 values from that release's signed `release-manifest.json` (or matching `.sha256` sidecars).
-3. Run `brew audit --strict --formula Formula/bonsai.rb`.
-4. Run `brew reinstall --formula ./Formula/bonsai.rb` and `brew test ./Formula/bonsai.rb` on a supported host.
-5. Commit the formula and documentation update together.
-
-The formula intentionally pins release assets because Bonsai releases may be GitHub pre-releases and should not depend on Homebrew's default latest-release detection.
+Review the formula diff against the release. Wait for the Tests workflow
+to audit, install and test it on Intel and Arm Macs and on x86-64 and Arm64
+Linux. Merge the newest passing update into `main` to make it available
+to users. A successful upstream release alone leaves the tap unchanged.
