@@ -1,9 +1,9 @@
 cask "bonsai-desktop" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.9.1"
-  sha256 arm:   "f36bc8780778d58a22a71d971157ae4b2c6781fa6be194fefad6626a53d9146b",
-         intel: "a92552c5d8f4dee762236f9f4d5e1abb42f709416fbafdd4997ca5665df8cd38"
+  version "0.9.2"
+  sha256 arm:   "73ff01ee7346c9a528e125a624e00aed09e97df4e6f6968fdf614e3496d9974a",
+         intel: "5fa5a51ce6e4d19d6d27f7eef394661dcf89769a5bb7cd0e69845bb8501cedf6"
 
   url "https://github.com/strozynskiw/bonsai/releases/download/v#{version}/bonsai-desktop-v#{version}-#{arch}-apple-darwin.dmg"
   name "Bonsai"
